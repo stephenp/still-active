@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Source for docs/images/hero.png. Render with: ./scripts/render-hero.sh -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --z: 1.55;              /* zoom: menu bar + menu are drawn larger than life */
+    --menu-x: 846px;        /* left edge of the dropdown */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 680px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #fff;
+    position: relative;
+    background:
+      radial-gradient(900px 600px at 85% 15%, rgba(236, 120, 200, .5), transparent 60%),
+      radial-gradient(800px 700px at 10% 100%, rgba(50, 12, 60, .9), transparent 65%),
+      radial-gradient(700px 500px at 40% 40%, rgba(170, 60, 150, .45), transparent 70%),
+      linear-gradient(160deg, #9a2f86 0%, #6a1f6e 45%, #3a1446 100%);
+  }
+
+  /* ---------- menu bar ---------- */
+  .menubar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: calc(24px * var(--z));
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: calc(14px * var(--z));
+    padding: 0 calc(14px * var(--z));
+    background: rgba(255, 255, 255, .16);
+    backdrop-filter: blur(30px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    font-size: calc(13px * var(--z)); font-weight: 500;
+  }
+  .menubar .left { margin-right: auto; display: flex; gap: calc(18px * var(--z)); align-items: center; }
+  .menubar .left b { font-weight: 700; }
+  .menubar .left span { opacity: .92; }
+  .mb-icon { display: grid; place-items: center; height: calc(20px * var(--z)); padding: 0 calc(6px * var(--z)); border-radius: calc(5px * var(--z)); }
+  .mb-icon svg { height: calc(14px * var(--z)); width: auto; display: block; }
+  .mb-icon.active { background: rgba(255, 255, 255, .28); }
+
+  /* ---------- dropdown menu ---------- */
+  .menu {
+    position: absolute;
+    top: calc(24px * var(--z) + 4px);
+    left: var(--menu-x);
+    width: calc(268px * var(--z));
+    padding: calc(5px * var(--z));
+    border-radius: calc(10px * var(--z));
+    background: rgba(44, 36, 46, .62);
+    backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 .5px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255,255,255,.08);
+    font-size: calc(13px * var(--z));
+    letter-spacing: -.01em;
+  }
+  .item {
+    display: flex; align-items: center;
+    height: calc(22px * var(--z));
+    padding: 0 calc(10px * var(--z)) 0 calc(22px * var(--z));
+    border-radius: calc(5px * var(--z));
+    position: relative; color: rgba(255,255,255,.92);
+  }
+  .item.info { color: rgba(255,255,255,.45); }
+  .item.title { color: rgba(255,255,255,.55); font-weight: 700; }
+  .item .check { position: absolute; left: calc(7px * var(--z)); font-size: .9em; }
+  .item .chev { margin-left: auto; opacity: .7; font-size: .85em; }
+  .item .kbd { margin-left: auto; opacity: .45; }
+  .item.hl { background: #2f7cf6; color: #fff; }
+  .item.hl .chev { opacity: 1; }
+  .sep { height: 1px; margin: calc(5px * var(--z)) calc(10px * var(--z)); background: rgba(255,255,255,.12); }
+  .live { color: #7ef0ac; font-weight: 600; }
+
+  /* ---------- headline ---------- */
+  .copy { position: absolute; left: 84px; top: 150px; width: 640px; }
+  .copy img { width: 104px; height: 104px; display: block; margin-left: -8px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.3)); }
+  .copy h1 { font-size: 68px; font-weight: 800; letter-spacing: -.035em; margin-top: 18px; line-height: 1; }
+  .copy p { max-width: 560px; text-wrap: balance; font-size: 25px; line-height: 1.38; margin-top: 18px; color: rgba(255,255,255,.86); font-weight: 500; letter-spacing: -.01em; }
+  .copy p em { font-style: normal; color: #9df5c1; }
+  .blurbs { margin-top: 26px; font-size: 18px; font-weight: 600; color: rgba(255,255,255,.72); letter-spacing: -.005em; }
+  .blurbs .dot { margin: 0 12px; color: rgba(255,255,255,.4); }
+</style>
+</head>
+<body>
+
+  <div class="menubar">
+    <div class="left">
+      <b>Windows App</b><span>Connections</span><span>Window</span><span>Help</span>
+    </div>
+
+    <!-- Still Active: SF Symbol waveform.path.ecg, approximated -->
+    <div class="mb-icon active">
+      <svg viewBox="0 0 28 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 8.5h5l2.2-4.5 3.6 10.5 3.4-12.5 3 9 1.6-2.5h6.2"/>
+      </svg>
+    </div>
+    <!-- generic status icons -->
+    <div class="mb-icon"><svg viewBox="0 0 18 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+      <path d="M2 6.2a10 10 0 0 1 14 0M4.6 9a6.2 6.2 0 0 1 8.8 0"/><circle cx="9" cy="12.3" r="1.3" fill="#fff" stroke="none"/></svg></div>
+    <div class="mb-icon"><svg viewBox="0 0 27 14" fill="none" stroke="#fff">
+      <rect x="1" y="1.5" width="22" height="11" rx="3.3" stroke-opacity=".6" stroke-width="1.3"/>
+      <rect x="3" y="3.5" width="15" height="7" rx="1.6" fill="#fff" stroke="none"/>
+      <path d="M25 5.5v3" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="mb-icon"><svg viewBox="0 0 18 16" fill="none" stroke="#fff" stroke-width="1.6">
+      <rect x="1.5" y="2" width="15" height="5" rx="2.5"/><circle cx="5.5" cy="4.5" r="1.3" fill="#fff" stroke="none"/>
+      <rect x="1.5" y="9" width="15" height="5" rx="2.5"/><circle cx="12.5" cy="11.5" r="1.3" fill="#fff" stroke="none"/></svg></div>
+    <span>Wed 9:41 AM</span>
+  </div>
+
+  <div class="menu">
+    <div class="item title">Still Active — Running</div>
+    <div class="item info">Last: sent at 9:41 AM (background)</div>
+    <div class="item info">Next: in <span class="live">&nbsp;52s</span></div>
+    <div class="sep"></div>
+    <div class="item"><span class="check">✓</span>Enabled</div>
+    <div class="sep"></div>
+    <div class="item hl">Target: Windows App<span class="chev">›</span></div>
+    <div class="item">Interval: 1m<span class="chev">›</span></div>
+    <div class="item">Random Jitter: ±15%<span class="chev">›</span></div>
+    <div class="item">Key: Control<span class="chev">›</span></div>
+    <div class="item">Delivery: Background<span class="chev">›</span></div>
+    <div class="sep"></div>
+    <div class="item"><span class="check">✓</span>Launch at Login</div>
+    <div class="sep"></div>
+    <div class="item">About Still Active</div>
+    <div class="item">Quit<span class="kbd">⌘Q</span></div>
+  </div>
+
+  <div class="copy">
+    <img src="../images/icon.png" alt="">
+    <h1>Still Active</h1>
+    <p>Keeps your Windows remote desktop awake from your Mac menu bar. No&nbsp;lock&nbsp;screen.<br>Teams stays <em>Available</em>.</p>
+    <div class="blurbs">Nothing to install on the PC<span class="dot">•</span>Never steals focus<span class="dot">•</span>Apple Silicon &amp; Intel</div>
+  </div>
+
+</body>
+</html>
