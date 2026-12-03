@@ -22,6 +22,9 @@
   }
 
   /* ---------- menu bar ---------- */
+  /* Chrome picks SF Pro Display at these zoomed sizes; macOS draws 13pt menus
+     with SF Pro Text, so pin the optical size to the Text cut. */
+  .menubar, .menu { font-family: system-ui, -apple-system, sans-serif; font-variation-settings: "opsz" 17; }
   .menubar {
     position: absolute; top: 0; left: 0; right: 0;
     height: calc(24px * var(--z));
@@ -53,24 +56,21 @@
     border: 1px solid rgba(255, 255, 255, .16);
     box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 .5px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255,255,255,.08);
     font-size: calc(13px * var(--z));
-    letter-spacing: -.01em;
   }
   .item {
     display: flex; align-items: center;
     height: calc(22px * var(--z));
     padding: 0 calc(10px * var(--z)) 0 calc(22px * var(--z));
     border-radius: calc(5px * var(--z));
-    position: relative; color: rgba(255,255,255,.92);
+    position: relative; color: rgba(255,255,255,.9);
   }
-  .item.info { color: rgba(255,255,255,.45); }
-  .item.title { color: rgba(255,255,255,.55); font-weight: 700; }
-  .item .check { position: absolute; left: calc(7px * var(--z)); font-size: .9em; }
-  .item .chev { margin-left: auto; opacity: .7; font-size: .85em; }
-  .item .kbd { margin-left: auto; opacity: .45; }
+  .item.info, .item.title { color: rgba(255,255,255,.4); }
+  .item.title { font-weight: 700; }
+  .item .check { position: absolute; left: calc(7px * var(--z)); font-weight: 600; }
+  .item .chev { margin-left: auto; width: calc(6px * var(--z)); height: calc(10px * var(--z)); }
+  .item .kbd { margin-left: auto; color: rgba(255,255,255,.4); word-spacing: .1em; }
   .item.hl { background: #2f7cf6; color: #fff; }
-  .item.hl .chev { opacity: 1; }
   .sep { height: 1px; margin: calc(5px * var(--z)) calc(10px * var(--z)); background: rgba(255,255,255,.12); }
-  .live { color: #7ef0ac; font-weight: 600; }
 
   /* ---------- headline ---------- */
   .copy { position: absolute; left: 84px; top: 150px; width: 640px; }
@@ -110,21 +110,21 @@
 
   <div class="menu">
     <div class="item title">Still Active — Running</div>
-    <div class="item info">Last: sent at 9:41 AM (background)</div>
-    <div class="item info">Next: in <span class="live">&nbsp;52s</span></div>
+    <div class="item info">Last: sent at 9:41:07&#8239;AM (background)</div>
+    <div class="item info">Next: in 52s</div>
     <div class="sep"></div>
     <div class="item"><span class="check">✓</span>Enabled</div>
     <div class="sep"></div>
-    <div class="item hl">Target: Windows App<span class="chev">›</span></div>
-    <div class="item">Interval: 1m<span class="chev">›</span></div>
-    <div class="item">Random Jitter: ±15%<span class="chev">›</span></div>
-    <div class="item">Key: Control<span class="chev">›</span></div>
-    <div class="item">Delivery: Background<span class="chev">›</span></div>
+    <div class="item hl">Target: Windows App<svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></div>
+    <div class="item">Interval: 1m<svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></div>
+    <div class="item">Random Jitter: ±15%<svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></div>
+    <div class="item">Key: Control<svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></div>
+    <div class="item">Delivery: Background<svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></div>
     <div class="sep"></div>
     <div class="item"><span class="check">✓</span>Launch at Login</div>
     <div class="sep"></div>
     <div class="item">About Still Active</div>
-    <div class="item">Quit<span class="kbd">⌘Q</span></div>
+    <div class="item">Quit<span class="kbd">⌘ Q</span></div>
   </div>
 
   <div class="copy">
